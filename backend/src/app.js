@@ -3,10 +3,13 @@ import express, { urlencoded } from "express";
 import cors from "cors";
 const app = express();
 
-app.use(cors({
-  origin: "http://localhost:3000", // your Next.js frontend URL
-  credentials: true
-}));
+app.use(
+  cors({
+    origin: [process.env.CORS_ORIGIN || "*"],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
+  })
+);
 
 app.use(
   express.json({
@@ -30,9 +33,9 @@ import teamRoutes from "./services/teams/team.route.js";
 import categoryRoutes from "./services/category/catgeory.route.js";
 import productRoutes from "./services/products/product.route.js";
 import inventoryRoutes from "./services/inventory/inventory.route.js";
-import reviewRoutes from './services/reviews/review.route.js'
-import orderRoutes from './services/orders/order.route.js'
-import paymentRoutes from './services/payment/payment.route.js'
+import reviewRoutes from "./services/reviews/review.route.js";
+import orderRoutes from "./services/orders/order.route.js";
+import paymentRoutes from "./services/payment/payment.route.js";
 app.use("/api/v1/user", userRoutes);
 app.use("/api/v1/team", teamRoutes);
 app.use("/api/v1/category", categoryRoutes);
