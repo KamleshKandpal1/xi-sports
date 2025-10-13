@@ -12,7 +12,7 @@ const ProductPage = () => {
     const fetchProduct = async () => {
       try {
         const response = await fetch(
-          "http://localhost:4567/api/v1/product/get_products"
+          "https://xi-sports-backend.vercel.app/api/v1/product/get_products"
         );
         if (!response.ok)
           throw new Error(`HTTP error! Status: ${response.status}`);
