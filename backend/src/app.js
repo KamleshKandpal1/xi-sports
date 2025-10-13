@@ -3,9 +3,26 @@ import express, { urlencoded } from "express";
 import cors from "cors";
 const app = express();
 
+const allowedOrigins = [
+  process.env.CORS_ORIGIN,
+  process.env.CORS_ORIGIN_USER,
+  process.env.CORS_ORIGIN_ADMIN,
+  // process.env.CORS_ORIGIN_MOBILE,
+].filter(Boolean);
+
 app.use(
   cors({
-    origin: [process.env.CORS_ORIGIN || "*"],
+    origin: function (origin, callback) {
+      // Allow requests with no origin (like Postman or mobile apps)
+      if (!origin) return callback(null, true);
+
+      if (allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        console.log("❌ CORS blocked origin:", origin);
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
   })
