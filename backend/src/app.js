@@ -3,17 +3,10 @@ import express, { urlencoded } from "express";
 import cors from "cors";
 const app = express();
 
-const allowedOrigins = [
-  process.env.CORS_ORIGIN,
-  process.env.CORS_ORIGIN_USER,
-  process.env.CORS_ORIGIN_ADMIN,
-  // process.env.CORS_ORIGIN_MOBILE,
-];
-
 app.use(
   cors({
-    origin: allowedOrigins,
-    methods: ["GET", "POST", "PUT", "DELETE"],
+    origin: process.env.CORS_ORIGIN,
+    // methods: ["GET", "POST", "PUT", "DELETE","PATCH"],
     credentials: true,
   })
 );
