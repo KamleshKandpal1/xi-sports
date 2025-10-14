@@ -1,8 +1,5 @@
 "use client";
-
 import { useEffect, useState } from "react";
-import Image from "next/image";
-
 const ProductPage = () => {
   const [prodData, setProdData] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -15,7 +12,7 @@ const ProductPage = () => {
           "https://xi-sports-backend.vercel.app/api/v1/product/get_products"
         );
         if (!response.ok)
-          throw new Error(`HTTP error! Status: ${response.status}`);
+          throw new Error(`HTTP error! Status: ${response?.status}`);
 
         const data = await response.json();
         console.log("Fetched products:", data);
@@ -79,7 +76,7 @@ const ProductPage = () => {
               /> */}
               <h2 className="text-lg font-medium">{product.productName}</h2>
               <p className="text-gray-600">₹{product.price}</p>
-              <button onClick={()=>handleBuy(prodData._id)}
+              <button onClick={()=>handleBuy(product._id)}
               className="cursor-pointer"
               >Buy</button>
             </li>
