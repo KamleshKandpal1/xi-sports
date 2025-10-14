@@ -30,29 +30,29 @@ const ProductPage = () => {
     fetchProduct();
   }, []);
 
-  const handleBuy = async (productId) => {
-    try {
-      const response = await fetch(
-        "http://localhost:4567/api/v1/payment/create_Payment",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            orderId: productId,
-            provider: "razorpay",
-          }),
-        }
-      );
+  // const handleBuy = async (productId) => {
+  //   try {
+  //     const response = await fetch(
+  //       "http://localhost:4567/api/v1/payment/create_Payment",
+  //       {
+  //         method: "POST",
+  //         headers: {
+  //           "Content-Type": "application/json",
+  //         },
+  //         body: JSON.stringify({
+  //           orderId: productId,
+  //           provider: "razorpay",
+  //         }),
+  //       }
+  //     );
 
-      if (!response.ok) throw new Error("Http error!");
-      const data = await response.json();
-      console.log("Payment response:", data);
-    } catch (error) {
-      console.error("Payment failed", error);
-    }
-  };
+  //     if (!response.ok) throw new Error("Http error!");
+  //     const data = await response.json();
+  //     console.log("Payment response:", data);
+  //   } catch (error) {
+  //     console.error("Payment failed", error);
+  //   }
+  // };
 
   if (loading) return <p>Loading products...</p>;
   if (error) return <p>Error: {error}</p>;
@@ -76,9 +76,9 @@ const ProductPage = () => {
               /> */}
               <h2 className="text-lg font-medium">{product.productName}</h2>
               <p className="text-gray-600">₹{product.price}</p>
-              <button onClick={()=>handleBuy(product._id)}
+              {/* <button onClick={()=>handleBuy(product._id)}
               className="cursor-pointer"
-              >Buy</button>
+              >Buy</button> */}
             </li>
           ))}
         </ul>
